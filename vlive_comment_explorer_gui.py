@@ -143,13 +143,18 @@ class Ui_MainWindow(object):
         self.start_main_img.hide()
 
         self.start_title_label = QtWidgets.QLabel(self.centralwidget)
-        self.start_title_label.setGeometry(QtCore.QRect(60, 195, 500, 72))
-        title_font = QtGui.QFont()
-        title_font.setPointSize(24)
-        title_font.setBold(True)
+        self.start_title_label.setGeometry(QtCore.QRect(60, 190, 500, 80))
+        font_path = os.path.join(os.path.dirname(os.path.abspath(__file__)), "fonts", "Jua-Regular.ttf")
+        title_family = "Malgun Gothic"
+        if os.path.exists(font_path):
+            font_id = QtGui.QFontDatabase.addApplicationFont(font_path)
+            families = QtGui.QFontDatabase.applicationFontFamilies(font_id)
+            if families:
+                title_family = families[0]
+        title_font = QtGui.QFont(title_family, 28)
         self.start_title_label.setFont(title_font)
         self.start_title_label.setAlignment(QtCore.Qt.AlignCenter)
-        self.start_title_label.setStyleSheet("color: #0f172a;")
+        self.start_title_label.setStyleSheet("color: #1e293b;")
         self.start_title_label.setText(_translate("MainWindow", "V LIVE 댓글 탐색기"))
 
         self.url_helper = QtWidgets.QLabel(self.centralwidget)
