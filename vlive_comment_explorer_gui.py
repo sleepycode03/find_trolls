@@ -138,18 +138,18 @@ class Ui_MainWindow(object):
         self.start_state_label.setText(_translate("MainWindow", "연결할 V LIVE 영상 링크를 아래에 입력해 주세요"))
 
         self.start_main_img = QtWidgets.QLabel(self.centralwidget)
-        self.start_main_img.setGeometry(QtCore.QRect(190, 74, 240, 210))
+        self.start_main_img.setGeometry(QtCore.QRect(60, 102, 500, 276))
         self.start_main_img.setObjectName("start_main_img")
-        self.start_main_img.setAlignment(QtCore.Qt.AlignCenter)
-        self.start_main_img.setPixmap(QtGui.QPixmap("images/explorer_icon.png").scaled(180, 180, QtCore.Qt.KeepAspectRatio, QtCore.Qt.SmoothTransformation))
+        self.start_main_img.hide()
 
         self.start_title_label = QtWidgets.QLabel(self.centralwidget)
-        self.start_title_label.setGeometry(QtCore.QRect(120, 294, 380, 40))
+        self.start_title_label.setGeometry(QtCore.QRect(60, 195, 500, 72))
         title_font = QtGui.QFont()
-        title_font.setPointSize(17)
+        title_font.setPointSize(24)
         title_font.setBold(True)
         self.start_title_label.setFont(title_font)
         self.start_title_label.setAlignment(QtCore.Qt.AlignCenter)
+        self.start_title_label.setStyleSheet("color: #0f172a;")
         self.start_title_label.setText(_translate("MainWindow", "V LIVE 댓글 탐색기"))
 
         self.url_helper = QtWidgets.QLabel(self.centralwidget)
