@@ -26,7 +26,7 @@
 ## 📂 프로젝트 구조
 
 ```text
-├── find_trolls.py     # Selenium 댓글 수집, CLI 검색 및 리포트 생성 로직
+├── vlive_comment_explorer.py     # Selenium 댓글 수집, CLI 검색 및 리포트 생성 로직
 ├── 설명서.txt          # 사용자 안내서 (UTF-8)
 └── README.md
 ```
@@ -38,7 +38,7 @@
 1. Google Chrome 및 버전에 맞는 `chromedriver.exe`를 `chromedriver_win32/chromedriver.exe` 경로에 준비합니다.
 2. 프로그램을 실행한 뒤 V LIVE 영상 URL을 입력합니다.
    ```bash
-   python find_trolls.py
+   python vlive_comment_explorer.py
    ```
 3. 댓글 수집이 끝나면 같은 폴더에 `chat_list.txt`가 생성됩니다.
 4. 프로그램을 종료하지 않은 상태에서 번호(`1`~`3`)를 선택해 댓글 검색이나 유저 리포트 생성을 진행합니다.
