@@ -8,7 +8,7 @@
 ![BeautifulSoup](https://img.shields.io/badge/BeautifulSoup4-1F2937?style=flat-square)
 
 
-<sub>최초 개발: 2019.08.14</sub>
+<p><strong>📅 최초 개발: <code>2019.08.14</code></strong></p>
 
 </div>
 
