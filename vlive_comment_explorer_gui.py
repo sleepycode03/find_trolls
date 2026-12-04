@@ -138,19 +138,19 @@ class Ui_MainWindow(object):
         self.start_state_label.setText(_translate("MainWindow", "연결할 V LIVE 영상 링크를 아래에 입력해 주세요"))
 
         self.start_main_img = QtWidgets.QLabel(self.centralwidget)
-        self.start_main_img.setGeometry(QtCore.QRect(60, 62, 512, 316))
+        self.start_main_img.setGeometry(QtCore.QRect(190, 74, 240, 210))
         self.start_main_img.setObjectName("start_main_img")
-        self.start_main_img.setStyleSheet("background-color: #ffffff; border: 1px solid #d8dee4; border-radius: 12px; padding: 26px; color: #334155;")
-        self.start_main_img.setAlignment(QtCore.Qt.AlignLeading|QtCore.Qt.AlignLeft|QtCore.Qt.AlignVCenter)
-        self.start_main_img.setText(
-            "<div>"
-            "<p style='margin:0 0 8px 0; font-size:11px; font-weight:bold; color:#2563eb;'>SELENIUM · BEAUTIFULSOUP4 · PYQT5</p>"
-            "<h2 style='margin:0 0 14px 0; font-size:21px; color:#0f172a;'>V LIVE 댓글 탐색기 v1.0.1</h2>"
-            "<p style='margin:0 0 8px 0; font-size:13px; color:#334155;'>• 영상 URL 연결 및 전체 댓글 자동 수집</p>"
-            "<p style='margin:0 0 8px 0; font-size:13px; color:#334155;'>• 키워드 / 작성자 기준 인메모리 빠른 검색</p>"
-            "<p style='margin:0; font-size:13px; color:#334155;'>• 유저별 댓글 리포트(.txt) 및 전체 채팅 내보내기</p>"
-            "</div>"
-        )
+        self.start_main_img.setAlignment(QtCore.Qt.AlignCenter)
+        self.start_main_img.setPixmap(QtGui.QPixmap("images/explorer_icon.png").scaled(180, 180, QtCore.Qt.KeepAspectRatio, QtCore.Qt.SmoothTransformation))
+
+        self.start_title_label = QtWidgets.QLabel(self.centralwidget)
+        self.start_title_label.setGeometry(QtCore.QRect(120, 294, 380, 40))
+        title_font = QtGui.QFont()
+        title_font.setPointSize(17)
+        title_font.setBold(True)
+        self.start_title_label.setFont(title_font)
+        self.start_title_label.setAlignment(QtCore.Qt.AlignCenter)
+        self.start_title_label.setText(_translate("MainWindow", "V LIVE 댓글 탐색기"))
 
         self.url_helper = QtWidgets.QLabel(self.centralwidget)
         self.url_helper.setGeometry(QtCore.QRect(122, 488, 696, 21))
@@ -390,6 +390,7 @@ class Ui_MainWindow(object):
                 self.label6.hide()
                 self.start_state_label.hide()
                 self.start_main_img.hide()
+                self.start_title_label.hide()
                 self.url_helper.hide()
                 self.progressBar.hide()
 

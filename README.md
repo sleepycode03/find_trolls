@@ -63,6 +63,7 @@
 ```text
 ├── vlive_comment_explorer.py       # v1. 콘솔 CLI 버전
 ├── vlive_comment_explorer_gui.py   # v2. PyQt5 GUI 버전
+├── images/                         # 메인 화면 아이콘 리소스
 ├── screenshots/                    # 초기 화면 · 댓글 검색 결과 화면 캡처
 ├── 설명서.txt                       # 사용자 안내서 (UTF-8)
 └── README.md
