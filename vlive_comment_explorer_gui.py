@@ -18,6 +18,43 @@ class Ui_MainWindow(object):
         MainWindow.resize(1000, 560)
         MainWindow.setWindowTitle(_translate("MainWindow", "V LIVE 댓글 탐색기 v1.0.1"))
         MainWindow.setMaximumSize(1000, 560)
+        MainWindow.setStyleSheet("""
+            QMainWindow, QWidget#centralwidget {
+                background-color: #f6f8fa;
+                font-family: "Malgun Gothic", "맑은 고딕", sans-serif;
+            }
+            QLabel {
+                color: #1e293b;
+                font-family: "Malgun Gothic", "맑은 고딕", sans-serif;
+            }
+            QLineEdit {
+                background-color: #ffffff;
+                border: 1px solid #cbd5e1;
+                border-radius: 6px;
+                padding: 0 10px;
+                font-size: 10pt;
+            }
+            QPushButton {
+                background-color: #ffffff;
+                color: #1e293b;
+                border: 1px solid #cbd5e1;
+                border-radius: 6px;
+                font-size: 9.5pt;
+            }
+            QPushButton:hover {
+                background-color: #f1f5f9;
+            }
+            QListWidget {
+                background-color: #ffffff;
+                border: 1px solid #d0d7de;
+                border-radius: 8px;
+                padding: 6px;
+                font-size: 10pt;
+            }
+            QListWidget::item {
+                padding: 4px 6px;
+            }
+        """)
 
         self.driver = None
 
@@ -25,19 +62,21 @@ class Ui_MainWindow(object):
         self.centralwidget.setObjectName("centralwidget")
 
         self.notice_label = QtWidgets.QLabel(self.centralwidget)
-        self.notice_label.setGeometry(QtCore.QRect(740, 80, 101, 31))
+        self.notice_label.setGeometry(QtCore.QRect(650, 68, 280, 32))
         font = QtGui.QFont()
-        font.setPointSize(20)
+        font.setPointSize(14)
+        font.setBold(True)
         self.notice_label.setFont(font)
+        self.notice_label.setAlignment(QtCore.Qt.AlignCenter)
         self.notice_label.setObjectName("notice_label")
         self.notice_label.setText(_translate("MainWindow", "NOTICE"))
 
         self.label5 = QtWidgets.QLabel(self.centralwidget)
-        self.label5.setGeometry(QtCore.QRect(680, 120, 231, 251))
+        self.label5.setGeometry(QtCore.QRect(650, 108, 280, 260))
         font = QtGui.QFont()
-        font.setPointSize(13)
+        font.setPointSize(10)
         self.label5.setFont(font)
-        self.label5.setStyleSheet("background-color:white")
+        self.label5.setStyleSheet("background-color: #ffffff; border: 1px solid #d8dee4; border-radius: 8px; padding: 12px; color: #334155;")
         self.label5.setAlignment(QtCore.Qt.AlignLeading|QtCore.Qt.AlignLeft|QtCore.Qt.AlignTop)
         self.label5.setObjectName("label5")
         self.label5.setWordWrap(True)
@@ -57,67 +96,82 @@ class Ui_MainWindow(object):
         self.label5.setText(_translate("MainWindow", self.notice_string))
         
         self.get_url = QtWidgets.QLineEdit(self.centralwidget)
-        self.get_url.setGeometry(QtCore.QRect(130, 460, 661, 31))
+        self.get_url.setGeometry(QtCore.QRect(128, 456, 680, 34))
         self.get_url.setObjectName("get_url")
 
         self.connect_btn = QtWidgets.QPushButton(self.centralwidget)
-        self.connect_btn.setGeometry(QtCore.QRect(800, 460, 81, 31))
+        self.connect_btn.setGeometry(QtCore.QRect(820, 456, 110, 34))
         font = QtGui.QFont()
-        font.setPointSize(15)
+        font.setPointSize(11)
+        font.setBold(True)
         self.connect_btn.setFont(font)
+        self.connect_btn.setStyleSheet("background-color: #2563eb; color: #ffffff; border: 1px solid #1d4ed8; border-radius: 6px;")
         self.connect_btn.setObjectName("connect_btn")
-        self.connect_btn.setText(_translate("MainWindow", "연  결"))
+        self.connect_btn.setText(_translate("MainWindow", "연 결"))
         self.connect_btn.clicked.connect(self.connect_btn_clicked)
 
         self.label6 = QtWidgets.QLabel(self.centralwidget)
-        self.label6.setGeometry(QtCore.QRect(60, 460, 71, 31))
+        self.label6.setGeometry(QtCore.QRect(64, 456, 58, 34))
         font = QtGui.QFont()
-        font.setPointSize(20)
+        font.setPointSize(13)
+        font.setBold(True)
         self.label6.setFont(font)
         self.label6.setAlignment(QtCore.Qt.AlignLeading|QtCore.Qt.AlignLeft|QtCore.Qt.AlignVCenter)
         self.label6.setObjectName("label6")
         self.label6.setText(_translate("MainWindow", "URL:"))
 
         self.progressBar = QtWidgets.QProgressBar(self.centralwidget)
-        self.progressBar.setGeometry(QtCore.QRect(240, 430, 461, 23))
+        self.progressBar.setGeometry(QtCore.QRect(240, 424, 461, 20))
         self.progressBar.setMaximum(100)
         self.progressBar.setProperty("value", 0)
         self.progressBar.setObjectName("progressBar")
         self.progressBar.hide()
 
         self.start_state_label = QtWidgets.QLabel(self.centralwidget)
-        self.start_state_label.setGeometry(QtCore.QRect(5, 390, 991, 31))
+        self.start_state_label.setGeometry(QtCore.QRect(5, 386, 991, 28))
         font = QtGui.QFont()
-        font.setPointSize(12)
+        font.setPointSize(10)
         self.start_state_label.setFont(font)
+        self.start_state_label.setStyleSheet("color: #64748b;")
         self.start_state_label.setAlignment(QtCore.Qt.AlignCenter)
         self.start_state_label.setObjectName("start_state_label")
         self.start_state_label.setText(_translate("MainWindow", "..."))
 
         self.start_main_img = QtWidgets.QLabel(self.centralwidget)
-        self.start_main_img.setGeometry(QtCore.QRect(200, 40, 350, 350))
-        self.start_main_img.setText("")
-        self.start_main_img.setPixmap(QtGui.QPixmap("mumin.png"))
+        self.start_main_img.setGeometry(QtCore.QRect(80, 108, 520, 260))
         self.start_main_img.setObjectName("start_main_img")
+        if os.path.exists("mumin.png"):
+            self.start_main_img.setText("")
+            self.start_main_img.setPixmap(QtGui.QPixmap("mumin.png"))
+        else:
+            self.start_main_img.setStyleSheet("background-color: #ffffff; border: 1px solid #d8dee4; border-radius: 10px; padding: 24px; color: #334155;")
+            self.start_main_img.setAlignment(QtCore.Qt.AlignLeading|QtCore.Qt.AlignLeft|QtCore.Qt.AlignVCenter)
+            guide_font = QtGui.QFont()
+            guide_font.setPointSize(11)
+            self.start_main_img.setFont(guide_font)
+            self.start_main_img.setText("V LIVE 댓글 탐색기 v1.0.1\n\n• 영상 URL 연결 및 전체 댓글 자동 수집\n• 키워드 / 작성자 기준 인메모리 빠른 검색\n• 유저별 댓글 리포트(.txt) 및 전체 채팅 내보내기")
 
         self.url_helper = QtWidgets.QLabel(self.centralwidget)
-        self.url_helper.setGeometry(QtCore.QRect(150, 500, 611, 21))
+        self.url_helper.setGeometry(QtCore.QRect(150, 498, 640, 21))
+        self.url_helper.setStyleSheet("color: #64748b; font-size: 9pt;")
         self.url_helper.setAlignment(QtCore.Qt.AlignCenter)
         self.url_helper.setObjectName("url_helper")
-        self.url_helper.setText(_translate("MainWindow", "↑ 위에 채팅을 발견하신 영상의 URL(링크)를 입력해주세요."))
+        self.url_helper.setText(_translate("MainWindow", "↑ 위에 댓글을 수집할 영상의 URL(링크)를 입력해주세요."))
 
 
         self.label2 = QtWidgets.QLabel(self.centralwidget)
-        self.label2.setGeometry(QtCore.QRect(230, 20, 111, 31))
-        self.label2.setText(_translate("MainWindow", "채    팅"))
+        self.label2.setGeometry(QtCore.QRect(230, 18, 120, 30))
+        self.label2.setText(_translate("MainWindow", "채  팅"))
         font = QtGui.QFont()
-        font.setPointSize(25)
+        font.setPointSize(14)
+        font.setBold(True)
         self.label2.setFont(font)
+        self.label2.setAlignment(QtCore.Qt.AlignCenter)
         self.label2.setObjectName("label2")
         self.label2.hide()
 
         self.chat_list_wg = QtWidgets.QListWidget(self.centralwidget)
-        self.chat_list_wg.setGeometry(QtCore.QRect(60, 60, 491, 401))
+        self.chat_list_wg.setGeometry(QtCore.QRect(40, 56, 490, 404))
         self.chat_list_wg.setObjectName("chat_list_wg")
         font = QtGui.QFont()
         font.setPointSize(10)
@@ -125,23 +179,25 @@ class Ui_MainWindow(object):
         self.chat_list_wg.hide()
 
         self.search_chat_wg = QtWidgets.QListWidget(self.centralwidget)
-        self.search_chat_wg.setGeometry(QtCore.QRect(580, 60, 351, 401))
+        self.search_chat_wg.setGeometry(QtCore.QRect(550, 56, 410, 404))
         self.search_chat_wg.setObjectName("search_chat_wg")
         self.search_chat_wg.hide()
 
         self.label3 = QtWidgets.QLabel(self.centralwidget)
-        self.label3.setGeometry(QtCore.QRect(680, 20, 171, 31))
+        self.label3.setGeometry(QtCore.QRect(670, 18, 170, 30))
         font = QtGui.QFont()
-        font.setPointSize(25)
+        font.setPointSize(14)
+        font.setBold(True)
         self.label3.setFont(font)
+        self.label3.setAlignment(QtCore.Qt.AlignCenter)
         self.label3.setObjectName("label3")
         self.label3.setText(_translate("MainWindow", "검 색 결 과"))
         self.label3.hide()
 
         self.make_txt_btn = QtWidgets.QPushButton(self.centralwidget)
-        self.make_txt_btn.setGeometry(QtCore.QRect(400, 20, 111, 31))
+        self.make_txt_btn.setGeometry(QtCore.QRect(410, 18, 120, 30))
         font = QtGui.QFont()
-        font.setPointSize(10)
+        font.setPointSize(9)
         self.make_txt_btn.setFont(font)
         self.make_txt_btn.setObjectName("make_txt_btn")
         self.make_txt_btn.setText(_translate("MainWindow", "txt 파일 만들기"))
@@ -149,53 +205,57 @@ class Ui_MainWindow(object):
         self.make_txt_btn.hide()
 
         self.label1 = QtWidgets.QLabel(self.centralwidget)
-        self.label1.setGeometry(QtCore.QRect(10, 30, 61, 21))
+        self.label1.setGeometry(QtCore.QRect(40, 20, 54, 26))
         font = QtGui.QFont()
-        font.setPointSize(17)
+        font.setPointSize(11)
+        font.setBold(True)
         self.label1.setFont(font)
         self.label1.setObjectName("label1")
         self.label1.setText(_translate("MainWindow", "state:"))
         self.label1.hide()
 
         self.state_label = QtWidgets.QLabel(self.centralwidget)
-        self.state_label.setGeometry(QtCore.QRect(70, 30, 131, 21))
+        self.state_label.setGeometry(QtCore.QRect(96, 20, 140, 26))
         font = QtGui.QFont()
-        font.setPointSize(17)
+        font.setPointSize(11)
         self.state_label.setFont(font)
+        self.state_label.setStyleSheet("color: #2563eb;")
         self.state_label.setObjectName("state_label")
         self.state_label.setText(_translate("MainWindow", "* * *"))
         self.state_label.hide()
 
         self.label4 = QtWidgets.QLabel(self.centralwidget)
-        self.label4.setGeometry(QtCore.QRect(40, 480, 61, 31))
+        self.label4.setGeometry(QtCore.QRect(40, 478, 56, 32))
         font = QtGui.QFont()
-        font.setPointSize(17)
+        font.setPointSize(11)
+        font.setBold(True)
         self.label4.setFont(font)
         self.label4.setObjectName("label4")
         self.label4.setText(_translate("MainWindow", "검 색:"))
         self.label4.hide()
 
         self.lineEdit = QtWidgets.QLineEdit(self.centralwidget)
-        self.lineEdit.setGeometry(QtCore.QRect(110, 480, 611, 31))
+        self.lineEdit.setGeometry(QtCore.QRect(102, 478, 594, 32))
         self.lineEdit.setObjectName("lineEdit")
         self.lineEdit.hide()
 
         self.search_obj_btn = QtWidgets.QPushButton(self.centralwidget)
-        self.search_obj_btn.setGeometry(QtCore.QRect(730, 480, 75, 31))
+        self.search_obj_btn.setGeometry(QtCore.QRect(708, 478, 78, 32))
+        self.search_obj_btn.setStyleSheet("background-color: #2563eb; color: #ffffff; border: 1px solid #1d4ed8; border-radius: 6px; font-weight: bold;")
         self.search_obj_btn.setObjectName("search_obj_btn")
         self.search_obj_btn.setText(_translate("MainWindow", "댓글로"))
         self.search_obj_btn.clicked.connect(self.search_chat)
         self.search_obj_btn.hide()
 
         self.search_user_btn = QtWidgets.QPushButton(self.centralwidget)
-        self.search_user_btn.setGeometry(QtCore.QRect(810, 480, 75, 31))
+        self.search_user_btn.setGeometry(QtCore.QRect(794, 478, 78, 32))
         self.search_user_btn.setObjectName("search_user_btn")
         self.search_user_btn.setText(_translate("MainWindow", "작성자로"))
         self.search_user_btn.clicked.connect(self.search_user)
         self.search_user_btn.hide()
 
         self.report_user_btn = QtWidgets.QPushButton(self.centralwidget)
-        self.report_user_btn.setGeometry(QtCore.QRect(890, 480, 75, 31))
+        self.report_user_btn.setGeometry(QtCore.QRect(880, 478, 80, 32))
         self.report_user_btn.setObjectName("report_user_btn")
         self.report_user_btn.setText(_translate("MainWindow", "리포트 작성"))
         self.report_user_btn.clicked.connect(self.make_user_report)
