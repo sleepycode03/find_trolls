@@ -62,21 +62,21 @@ class Ui_MainWindow(object):
         self.centralwidget.setObjectName("centralwidget")
 
         self.notice_label = QtWidgets.QLabel(self.centralwidget)
-        self.notice_label.setGeometry(QtCore.QRect(650, 68, 280, 32))
+        self.notice_label.setGeometry(QtCore.QRect(600, 62, 340, 32))
         font = QtGui.QFont()
-        font.setPointSize(14)
+        font.setPointSize(13)
         font.setBold(True)
         self.notice_label.setFont(font)
-        self.notice_label.setAlignment(QtCore.Qt.AlignCenter)
+        self.notice_label.setAlignment(QtCore.Qt.AlignLeading|QtCore.Qt.AlignLeft|QtCore.Qt.AlignVCenter)
         self.notice_label.setObjectName("notice_label")
         self.notice_label.setText(_translate("MainWindow", "NOTICE"))
 
         self.label5 = QtWidgets.QLabel(self.centralwidget)
-        self.label5.setGeometry(QtCore.QRect(650, 108, 280, 260))
+        self.label5.setGeometry(QtCore.QRect(600, 102, 340, 276))
         font = QtGui.QFont()
         font.setPointSize(10)
         self.label5.setFont(font)
-        self.label5.setStyleSheet("background-color: #ffffff; border: 1px solid #d8dee4; border-radius: 8px; padding: 12px; color: #334155;")
+        self.label5.setStyleSheet("background-color: #ffffff; border: 1px solid #d8dee4; border-radius: 10px; padding: 18px; color: #334155;")
         self.label5.setAlignment(QtCore.Qt.AlignLeading|QtCore.Qt.AlignLeft|QtCore.Qt.AlignTop)
         self.label5.setObjectName("label5")
         self.label5.setWordWrap(True)
@@ -96,22 +96,22 @@ class Ui_MainWindow(object):
         self.label5.setText(_translate("MainWindow", self.notice_string))
         
         self.get_url = QtWidgets.QLineEdit(self.centralwidget)
-        self.get_url.setGeometry(QtCore.QRect(128, 456, 680, 34))
+        self.get_url.setGeometry(QtCore.QRect(122, 444, 696, 38))
         self.get_url.setObjectName("get_url")
 
         self.connect_btn = QtWidgets.QPushButton(self.centralwidget)
-        self.connect_btn.setGeometry(QtCore.QRect(820, 456, 110, 34))
+        self.connect_btn.setGeometry(QtCore.QRect(830, 444, 110, 38))
         font = QtGui.QFont()
         font.setPointSize(11)
         font.setBold(True)
         self.connect_btn.setFont(font)
-        self.connect_btn.setStyleSheet("background-color: #2563eb; color: #ffffff; border: 1px solid #1d4ed8; border-radius: 6px;")
+        self.connect_btn.setStyleSheet("background-color: #2563eb; color: #ffffff; border: 1px solid #1d4ed8; border-radius: 8px;")
         self.connect_btn.setObjectName("connect_btn")
         self.connect_btn.setText(_translate("MainWindow", "연 결"))
         self.connect_btn.clicked.connect(self.connect_btn_clicked)
 
         self.label6 = QtWidgets.QLabel(self.centralwidget)
-        self.label6.setGeometry(QtCore.QRect(64, 456, 58, 34))
+        self.label6.setGeometry(QtCore.QRect(60, 444, 58, 38))
         font = QtGui.QFont()
         font.setPointSize(13)
         font.setBold(True)
@@ -121,42 +121,43 @@ class Ui_MainWindow(object):
         self.label6.setText(_translate("MainWindow", "URL:"))
 
         self.progressBar = QtWidgets.QProgressBar(self.centralwidget)
-        self.progressBar.setGeometry(QtCore.QRect(240, 424, 461, 20))
+        self.progressBar.setGeometry(QtCore.QRect(240, 414, 520, 18))
         self.progressBar.setMaximum(100)
         self.progressBar.setProperty("value", 0)
         self.progressBar.setObjectName("progressBar")
         self.progressBar.hide()
 
         self.start_state_label = QtWidgets.QLabel(self.centralwidget)
-        self.start_state_label.setGeometry(QtCore.QRect(5, 386, 991, 28))
+        self.start_state_label.setGeometry(QtCore.QRect(60, 392, 880, 26))
         font = QtGui.QFont()
         font.setPointSize(10)
         self.start_state_label.setFont(font)
         self.start_state_label.setStyleSheet("color: #64748b;")
         self.start_state_label.setAlignment(QtCore.Qt.AlignCenter)
         self.start_state_label.setObjectName("start_state_label")
-        self.start_state_label.setText(_translate("MainWindow", "..."))
+        self.start_state_label.setText(_translate("MainWindow", "연결할 V LIVE 영상 링크를 아래에 입력해 주세요"))
 
         self.start_main_img = QtWidgets.QLabel(self.centralwidget)
-        self.start_main_img.setGeometry(QtCore.QRect(80, 108, 520, 260))
+        self.start_main_img.setGeometry(QtCore.QRect(60, 62, 512, 316))
         self.start_main_img.setObjectName("start_main_img")
-        if os.path.exists("mumin.png"):
-            self.start_main_img.setText("")
-            self.start_main_img.setPixmap(QtGui.QPixmap("mumin.png"))
-        else:
-            self.start_main_img.setStyleSheet("background-color: #ffffff; border: 1px solid #d8dee4; border-radius: 10px; padding: 24px; color: #334155;")
-            self.start_main_img.setAlignment(QtCore.Qt.AlignLeading|QtCore.Qt.AlignLeft|QtCore.Qt.AlignVCenter)
-            guide_font = QtGui.QFont()
-            guide_font.setPointSize(11)
-            self.start_main_img.setFont(guide_font)
-            self.start_main_img.setText("V LIVE 댓글 탐색기 v1.0.1\n\n• 영상 URL 연결 및 전체 댓글 자동 수집\n• 키워드 / 작성자 기준 인메모리 빠른 검색\n• 유저별 댓글 리포트(.txt) 및 전체 채팅 내보내기")
+        self.start_main_img.setStyleSheet("background-color: #ffffff; border: 1px solid #d8dee4; border-radius: 12px; padding: 26px; color: #334155;")
+        self.start_main_img.setAlignment(QtCore.Qt.AlignLeading|QtCore.Qt.AlignLeft|QtCore.Qt.AlignVCenter)
+        self.start_main_img.setText(
+            "<div>"
+            "<p style='margin:0 0 8px 0; font-size:11px; font-weight:bold; color:#2563eb;'>SELENIUM · BEAUTIFULSOUP4 · PYQT5</p>"
+            "<h2 style='margin:0 0 14px 0; font-size:21px; color:#0f172a;'>V LIVE 댓글 탐색기 v1.0.1</h2>"
+            "<p style='margin:0 0 8px 0; font-size:13px; color:#334155;'>• 영상 URL 연결 및 전체 댓글 자동 수집</p>"
+            "<p style='margin:0 0 8px 0; font-size:13px; color:#334155;'>• 키워드 / 작성자 기준 인메모리 빠른 검색</p>"
+            "<p style='margin:0; font-size:13px; color:#334155;'>• 유저별 댓글 리포트(.txt) 및 전체 채팅 내보내기</p>"
+            "</div>"
+        )
 
         self.url_helper = QtWidgets.QLabel(self.centralwidget)
-        self.url_helper.setGeometry(QtCore.QRect(150, 498, 640, 21))
+        self.url_helper.setGeometry(QtCore.QRect(122, 488, 696, 21))
         self.url_helper.setStyleSheet("color: #64748b; font-size: 9pt;")
         self.url_helper.setAlignment(QtCore.Qt.AlignCenter)
         self.url_helper.setObjectName("url_helper")
-        self.url_helper.setText(_translate("MainWindow", "↑ 위에 댓글을 수집할 영상의 URL(링크)를 입력해주세요."))
+        self.url_helper.setText(_translate("MainWindow", "↑ 댓글을 수집할 영상의 URL(링크)를 입력한 뒤 [연 결] 버튼을 누르세요."))
 
 
         self.label2 = QtWidgets.QLabel(self.centralwidget)
