@@ -14,6 +14,14 @@
 
 ---
 
+## 📸 실행 화면
+
+| URL 연결 초기 화면 | 댓글 수집 · 키워드 검색 (분할 뷰) |
+| :---: | :---: |
+| ![URL 연결 초기 화면](screenshots/main.png) | ![댓글 수집 · 키워드 검색](screenshots/search.png) |
+
+---
+
 ## 📌 프로젝트 소개
 
 특정 영상 페이지에 달린 수천~수만 건의 댓글을 자동으로 수집한 뒤, 원하는 키워드나 특정 작성자의 댓글만 빠르게 필터링해 텍스트 리포트로 추출하는 도구입니다. 콘솔 CLI 버전(`vlive_comment_explorer.py`)을 먼저 구현한 뒤, 진행률 표시바와 분할 리스트 UI를 갖춘 PyQt5 데스크톱 GUI 버전(`vlive_comment_explorer_gui.py`)으로 확장했습니다.
@@ -55,6 +63,7 @@
 ```text
 ├── vlive_comment_explorer.py       # v1. 콘솔 CLI 버전
 ├── vlive_comment_explorer_gui.py   # v2. PyQt5 GUI 버전
+├── screenshots/                    # 초기 화면 · 댓글 검색 결과 화면 캡처
 ├── 설명서.txt                       # 사용자 안내서 (UTF-8)
 └── README.md
 ```
