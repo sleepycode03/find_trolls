@@ -1,5 +1,5 @@
 #-*- coding:utf-8 -*-
-__author__ = 'happydw03@naver.com'
+__author__ = 'kimtfl03@naver.com'
 
 from selenium import webdriver
 from bs4 import BeautifulSoup as bs
@@ -49,7 +49,7 @@ def upload_vapp_date(u_url):
     options.add_argument('-headless')
     options.add_argument('window-size=1920x1080')
     options.add_argument("--disable-gpu")
-    options.add_argument('–no-sandbox')
+    options.add_argument('--no-sandbox')
     options.add_argument("--log-level=3")
 
     driver = webdriver.Chrome('chromedriver_win32/chromedriver.exe',chrome_options=options)
@@ -164,7 +164,8 @@ def make_text_file(RUL, user_imformation_list):
     for UN in RUL:
         print('리포트 작성 중...')
         user_chat_list = []
-        with open('user report~%s-%s-%s-%s-%s.txt' % (str(nowtime.year), str(nowtime.month), str(nowtime.day),str(nowtime.hour),str(nowtime.minute)), "w", encoding='utf-8') as f:
+        safe_name = ''.join(c for c in UN if c not in '\\/:*?"<>|')
+        with open('user report_%s~%s-%s-%s-%s-%s.txt' % (safe_name, str(nowtime.year), str(nowtime.month), str(nowtime.day),str(nowtime.hour),str(nowtime.minute)), "w", encoding='utf-8') as f:
             f.write('video title: %s\n' % (video_title))
             f.write('video URL: %s\n' % (video_url))
             f.write('user name: %s\n\n' % (UN))
@@ -229,15 +230,4 @@ def main():
             print('다시 입력해주세요.')
 
 if __name__ == '__main__':
-    # try:
-    #     try:
-            main()
-    #     except Exception:
-    #         print('오류 발생!!')
-    #         sys.exit()
-    #         driver.quit()
-
-    # except KeyboardInterrupt:
-    #     print('강제 종료')
-    #     sys.exit()
-    #     driver.quit()
+    main()
