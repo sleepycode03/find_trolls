@@ -1,7 +1,7 @@
 <div align="center">
 
-# 🔍 find_trolls (V LIVE 댓글 수집 · 검색 CLI)
-**Python · Selenium · BeautifulSoup 기반 네이버 V LIVE 영상 댓글 크롤링 및 리포트 추출 도구**
+# 🔍 V LIVE 댓글 탐색기 (vlive-comment-explorer)
+**Python · Selenium · BeautifulSoup 기반 네이버 V LIVE 영상 댓글 수집 · 검색 도구**
 
 ![Python](https://img.shields.io/badge/Python-3.x-3776AB?style=flat-square&logo=python&logoColor=white)
 ![Selenium](https://img.shields.io/badge/Selenium-43B02A?style=flat-square&logo=selenium&logoColor=white)
@@ -15,7 +15,7 @@
 
 | 기능 | 설명 |
 | :--- | :--- |
-| **전체 댓글 크롤링** | Headless Chrome으로 V LIVE 댓글 페이지를 끝까지 순회하며 닉네임·내용·이모티콘(스티커 URL)·작성 시각을 수집해 `chat_list.txt`로 저장 |
+| **전체 댓글 수집** | Headless Chrome으로 V LIVE 댓글 페이지를 끝까지 순회하며 닉네임·내용·이모티콘(스티커 URL)·작성 시각을 수집해 `chat_list.txt`로 저장 |
 | **DOM 숨김 처리 최적화** | 대량 댓글 로딩 시 이미 처리한 댓글 노드를 숨겨(`hide()`) 브라우저 렌더링 부하 감소 |
 | **1. 챗 내용 검색** | 수집된 댓글 본문에서 특정 키워드가 포함된 내역 조회 (`$back`으로 이전 메뉴 복귀) |
 | **2. 게시자 이름 검색** | 특정 닉네임(부분 일치 포함)이 작성한 댓글 목록 조회 |
@@ -27,7 +27,7 @@
 
 ```text
 ├── find_trolls.py     # Selenium 댓글 수집, CLI 검색 및 리포트 생성 로직
-├── 설명서.txt          # 사용자 안내서 (UTF-8 정리본)
+├── 설명서.txt          # 사용자 안내서 (UTF-8)
 └── README.md
 ```
 
