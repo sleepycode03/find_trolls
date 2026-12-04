@@ -201,7 +201,7 @@ def make_user_report(user_imformation_list):
 def main():
     global video_url
     os.system('cls')
-    print("악플러 찾아가세요")
+    print("V LIVE 댓글 탐색기")
     print("beta version: 1.0.0")
     print("이 프로그램은 Vapp전용입니다.")
     print("이 프로그램은 '구글크롬'을 사용하기 때문에 크롬이 필요합니다.")
